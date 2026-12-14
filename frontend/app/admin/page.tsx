@@ -68,7 +68,7 @@ export default function AdminPage() {
   const refresh = useCallback(async (tk = token) => {
     if (!tk) return;
     try { setKb(await api.kbList(tk)); setMsg(null); }
-    catch { setKb(null); setMsg("Akses admin belum berhasil. Periksa token administrator lalu coba lagi. Kata sandi akun pengguna tidak dapat dipakai sebagai token admin."); return; }
+    catch { setKb(null); setMsg("Akses admin belum berhasil. Periksa password admin lalu coba lagi. Password akun peserta tidak dapat dipakai di sini."); return; }
     try { setLogRows(await api.exportLog(tk) as LogRow[]); } catch { setLogRows([]); }
   }, [token]);
 
@@ -163,9 +163,9 @@ export default function AdminPage() {
       <section className="adm-login">
         <div className="adm-brand"><span>K</span> KarirFit <em>Admin</em></div>
         <h2>Masuk sebagai administrator</h2>
-        <p>Panel ini memakai token administrator, bukan email dan kata sandi akun peserta. Jangan bagikan token kepada siapa pun.</p>
+        <p>Panel ini memakai password admin, bukan email dan password akun peserta. Jangan bagikan password admin kepada siapa pun.</p>
         <form onSubmit={login}>
-          <label>Token administrator<input name="token" type="password" autoComplete="off" required /></label>
+          <label>Password admin<input name="token" type="password" autoComplete="off" required /></label>
           <button className="btn primary">Masuk</button>
         </form>
         <p className="hint">Sesi admin hanya berlaku di tab ini.</p>
