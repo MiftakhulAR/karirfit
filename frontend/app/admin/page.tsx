@@ -324,7 +324,7 @@ export default function AdminPage() {
               <tbody>{s.recent.map((r, i) => (
                 <tr key={i}>
                   <td>{when(r.ts)}</td>
-                  <td><span className={"adm-tag " + r.kind}>{r.kind}</span></td>
+                  <td><span className={"adm-tag k-" + r.kind}>{r.kind}</span></td>
                   <td className="ev">{String(r.session).slice(0, 8)}</td>
                   <td className="ev">{r.kind === "recommend" ? `teratas: ${(r.top ?? []).slice(0, 3).map(nameOf).join(", ")}`
                     : r.kind === "rating" ? `${nameOf(r.career)} · ${r.rating}/5`

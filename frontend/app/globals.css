@@ -524,10 +524,11 @@ main { max-width: 1180px; }
 .adm-list small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
 .adm-list .stars { color: var(--kunyit); letter-spacing: 1px; }
 .adm-list .stars em { color: #dfe2ec; font-style: normal; }
+/* kind classes are prefixed k- so "chat" never picks up the chat widget's .chat styles */
 .adm-tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; background: #eef0f8; color: var(--ink-2); }
-.adm-tag.rating { background: var(--kunyit-soft); }
-.adm-tag.explain, .adm-tag.explain_norag { background: var(--teal-soft); color: var(--teal); }
-.adm-tag.chat { background: #e8e6fb; color: #4b3fb0; }
+.adm-tag.k-rating { background: var(--kunyit-soft); }
+.adm-tag.k-explain, .adm-tag.k-explain_norag { background: var(--teal-soft); color: var(--teal); }
+.adm-tag.k-chat { background: #e8e6fb; color: #4b3fb0; }
 .adm-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
 .adm-dl dt { color: var(--muted); }
 .adm-dl dd { margin: 0; overflow-wrap: anywhere; }
